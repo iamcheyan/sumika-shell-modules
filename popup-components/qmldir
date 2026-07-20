@@ -1,0 +1,11 @@
+module qs.modules.popup-components
+PopupColumn 1.0 PopupColumn.qml
+ToolLauncherRow 1.0 ToolLauncherRow.qml
+ShellCard 1.0 ShellCard.qml
+Divider 1.0 Divider.qml
+SectionLabel 1.0 SectionLabel.qml
+ActionRow 1.0 ActionRow.qml
+PopupActionButton 1.0 PopupActionButton.qml
+IconActionRow 1.0 IconActionRow.qml
+PopupIconButton 1.0 PopupIconButton.qml
+PopupHeader 1.0 PopupHeader.qml

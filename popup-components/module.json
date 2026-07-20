@@ -1,0 +1,7 @@
+{
+  "id": "popup-components",
+  "name": "Popup Components",
+  "description": "Shared popup UI components for Sumika Shell modules (ShellCard, PopupColumn, PopupHeader, etc.)",
+  "capabilities": {},
+  "configDefaults": {}
+}
