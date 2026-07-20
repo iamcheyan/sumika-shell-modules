@@ -1,0 +1,10 @@
+{
+  "id": "input-method",
+  "name": "Input Method",
+  "description": "Fcitx5 input method management",
+  "capabilities": {
+    "services": ["InputMethod"],
+    "popupSections": [{ "type": "inputMethod", "component": "popup/InputMethodPopup.qml" }]
+  },
+  "configDefaults": {}
+}

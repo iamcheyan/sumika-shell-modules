@@ -1,0 +1,10 @@
+{
+  "id": "systray",
+  "name": "System Tray",
+  "description": "System tray (DBus StatusNotifierItem) support",
+  "capabilities": {
+    "services": ["TrayService"],
+    "popupSections": []
+  },
+  "configDefaults": {}
+}

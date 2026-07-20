@@ -1,0 +1,11 @@
+{
+  "id": "session",
+  "name": "Session Manager",
+  "description": "Session snapshot save/restore for window, workspace and monitor layout",
+  "capabilities": {
+    "services": [],
+    "popupSections": [{ "type": "session", "component": "popup/SessionPopup.qml" }],
+    "settingsPages": []
+  },
+  "configDefaults": {}
+}

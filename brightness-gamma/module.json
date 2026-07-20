@@ -1,0 +1,10 @@
+{
+  "id": "brightness-gamma",
+  "name": "Brightness & Gamma",
+  "description": "Display brightness control and gamma correction via Hyprsunset",
+  "capabilities": {
+    "services": ["Brightness", "Hyprsunset"],
+    "popupSections": []
+  },
+  "configDefaults": {}
+}

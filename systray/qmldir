@@ -1,0 +1,2 @@
+module qs.modules.systray
+TrayService 1.0 services/TrayService.qml

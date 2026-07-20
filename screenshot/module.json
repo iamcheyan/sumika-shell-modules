@@ -1,0 +1,11 @@
+{
+  "id": "screenshot",
+  "name": "Screenshot & Region Select",
+  "description": "Screenshot capture, editing and region selection with Google Lens integration",
+  "capabilities": {
+    "services": [],
+    "popupSections": [],
+    "settingsPages": []
+  },
+  "configDefaults": {}
+}

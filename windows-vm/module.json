@@ -1,0 +1,11 @@
+{
+  "id": "windows-vm",
+  "name": "Windows VM",
+  "description": "Windows virtual machine management",
+  "capabilities": {
+    "popupSections": [{ "type": "windows-vm", "component": "popup/WindowsVmPopup.qml" }],
+    "settingsPages": [{ "id": "windows-vm", "title": "Windows VM", "component": "settings/WindowsVmPage.qml", "icon": "desktop_windows", "order": 65 }],
+    "binScripts": "bin/"
+  },
+  "configDefaults": {}
+}

@@ -1,0 +1,10 @@
+{
+  "id": "mpris",
+  "name": "Mpris Media Controller",
+  "description": "Mpris media player integration and track art resolution",
+  "capabilities": {
+    "services": ["MprisController", "TrackArt"],
+    "popupSections": []
+  },
+  "configDefaults": {}
+}

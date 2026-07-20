@@ -1,0 +1,31 @@
+{
+  "id": "display",
+  "name": "Display",
+  "description": "Display and monitor management",
+  "capabilities": {
+    "popupSections": [
+      {
+        "type": "display",
+        "component": "popup/DisplayPopup.qml"
+      }
+    ],
+    "settingsPages": [
+      {
+        "id": "display",
+        "title": "Displays",
+        "component": "settings/display/DisplayPage.qml",
+        "icon": "desktop_windows",
+        "order": 30
+      }
+    ],
+    "binScripts": "bin/",
+    "barButtons": [
+      {
+        "component": "bar/DisplayButton.qml",
+        "slot": "right",
+        "order": 60
+      }
+    ]
+  },
+  "configDefaults": {}
+}
