@@ -3,10 +3,14 @@
   "name": "Keyboard Remapping",
   "description": "Keyboard device profiles and key mapping",
   "capabilities": {
-    "services": ["KeyboardRemap"],
-    "popupSections": [{ "type": "keyboard", "component": "popup/KeyboardPopup.qml" }],
-    "settingsPages": [
-      { "id": "keyboard-remap", "title": "Keyboard Remap", "component": "settings/KeyboardRemapPage.qml", "icon": "keyboard", "order": 55 }
+    "services": [
+      "KeyboardRemap"
+    ],
+    "popupSections": [
+      {
+        "type": "keyboard",
+        "component": "popup/KeyboardPopup.qml"
+      }
     ],
     "binScripts": "bin/"
   },

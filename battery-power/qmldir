@@ -1,3 +1,1 @@
 module qs.modules.battery-power
-Battery 1.0 services/Battery.qml
-PowerProfiles 1.0 services/PowerProfiles.qml

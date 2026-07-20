@@ -1,3 +1,1 @@
 module qs.modules.mpris
-MprisController 1.0 services/MprisController.qml
-TrackArt 1.0 services/TrackArt.qml

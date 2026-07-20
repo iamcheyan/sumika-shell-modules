@@ -9,15 +9,6 @@
         "component": "popup/DisplayPopup.qml"
       }
     ],
-    "settingsPages": [
-      {
-        "id": "display",
-        "title": "Displays",
-        "component": "settings/display/DisplayPage.qml",
-        "icon": "desktop_windows",
-        "order": 30
-      }
-    ],
     "binScripts": "bin/"
   },
   "configDefaults": {}

@@ -3,9 +3,16 @@
   "name": "Power & Battery",
   "description": "Battery monitoring, power profiles and session management",
   "capabilities": {
-    "services": ["Battery", "PowerProfiles"],
-    "popupSections": [{ "type": "battery", "component": "popup/BatteryPopup.qml" }],
-    "settingsPages": [{ "id": "power", "title": "Power & Battery", "component": "settings/PowerPage.qml", "icon": "battery_charging_full", "order": 35 }]
+    "services": [
+      "Battery",
+      "PowerProfiles"
+    ],
+    "popupSections": [
+      {
+        "type": "battery",
+        "component": "popup/BatteryPopup.qml"
+      }
+    ]
   },
   "configDefaults": {}
 }
