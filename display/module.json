@@ -18,14 +18,7 @@
         "order": 30
       }
     ],
-    "binScripts": "bin/",
-    "barButtons": [
-      {
-        "component": "bar/DisplayButton.qml",
-        "slot": "right",
-        "order": 60
-      }
-    ]
+    "binScripts": "bin/"
   },
   "configDefaults": {}
 }

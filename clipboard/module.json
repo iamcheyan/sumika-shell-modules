@@ -2,14 +2,6 @@
   "id": "clipboard",
   "name": "Clipboard",
   "description": "Clipboard management and history",
-  "capabilities": {
-    "barButtons": [
-      {
-        "component": "bar/ClipboardButton.qml",
-        "slot": "right",
-        "order": 55
-      }
-    ]
-  },
+  "capabilities": {},
   "configDefaults": {}
 }
