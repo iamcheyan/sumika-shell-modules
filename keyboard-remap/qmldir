@@ -1,3 +1,1 @@
 module qs.modules.keyboard-remap
-KeyboardRemapPage 1.0 settings/KeyboardRemapPage.qml
-KeyboardEditorOverlay 1.0 settings/KeyboardEditorOverlay.qml
