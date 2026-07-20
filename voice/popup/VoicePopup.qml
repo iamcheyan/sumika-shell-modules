@@ -1,10 +1,10 @@
 import qs.modules.common
 import qs.modules.common.widgets
 import qs.modules.common.functions
-import qs.modules.voice
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import qs.modules.popup-components
 
 PopupColumn {
     id: voicePanel

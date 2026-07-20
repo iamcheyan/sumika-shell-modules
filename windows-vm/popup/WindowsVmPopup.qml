@@ -4,6 +4,7 @@ import qs.modules.common.functions
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import qs.modules.popup-components
 
 PopupColumn {
     PopupHeader {

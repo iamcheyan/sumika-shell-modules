@@ -8,6 +8,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
+import qs.modules.popup-components
 
 PopupColumn {
     id: sessionPanel
