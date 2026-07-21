@@ -3,13 +3,14 @@
   "name": "Clipboard",
   "description": "Clipboard management and history",
   "capabilities": {
-    "barButtons": [
-      { "component": "bar/ClipboardButton.qml", "slot": "right", "order": 42 }
-    ],
     "popupSections": [],
     "settingsPages": [],
-    "services": ["Cliphist"],
-    "apps": ["omd-clipboard"]
+    "services": [
+      "Cliphist"
+    ],
+    "apps": [
+      "omd-clipboard"
+    ]
   },
   "configDefaults": {}
 }

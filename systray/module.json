@@ -3,12 +3,11 @@
   "name": "System Tray",
   "description": "System tray (DBus StatusNotifierItem) support",
   "capabilities": {
-    "barButtons": [
-      { "component": "bar/SysTray.qml", "slot": "right", "order": 20 }
-    ],
     "popupSections": [],
     "settingsPages": [],
-    "services": ["TrayService"]
+    "services": [
+      "TrayService"
+    ]
   },
   "configDefaults": {}
 }

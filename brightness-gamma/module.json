@@ -3,10 +3,12 @@
   "name": "Brightness & Gamma",
   "description": "Display brightness control and gamma correction via Hyprsunset",
   "capabilities": {
-    "barButtons": [],
     "popupSections": [],
     "settingsPages": [],
-    "services": ["Brightness", "Hyprsunset"]
+    "services": [
+      "Brightness",
+      "Hyprsunset"
+    ]
   },
   "configDefaults": {}
 }

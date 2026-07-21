@@ -4,9 +4,21 @@
   "description": "Windows virtual machine management",
   "capabilities": {
     "services": [],
-    "barButtons": [],
-    "popupSections": [{ "type": "windows-vm", "component": "popup/WindowsVmPopup.qml" }],
-    "settingsPages": [{ "id": "windows-vm", "title": "Windows VM", "component": "settings/WindowsVmPage.qml", "icon": "desktop_windows", "order": 65 }]
+    "popupSections": [
+      {
+        "type": "windows-vm",
+        "component": "popup/WindowsVmPopup.qml"
+      }
+    ],
+    "settingsPages": [
+      {
+        "id": "windows-vm",
+        "title": "Windows VM",
+        "component": "settings/WindowsVmPage.qml",
+        "icon": "desktop_windows",
+        "order": 65
+      }
+    ]
   },
   "configDefaults": {}
 }
