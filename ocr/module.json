@@ -3,9 +3,10 @@
   "name": "OCR 识别",
   "description": "PaddleOCR 引擎、模型和测试",
   "capabilities": {
+    "services": [],
+    "barButtons": [],
     "popupSections": [{ "type": "ocr", "component": "popup/OCRPopupSection.qml" }],
-    "settingsPages": [{ "id": "ocr", "title": "OCR 识别", "component": "settings/OCRPage.qml", "icon": "text_snippet", "order": 50 }],
-    "binScripts": "bin/"
+    "settingsPages": [{ "id": "ocr", "title": "OCR 识别", "component": "settings/OCRPage.qml", "icon": "text_snippet", "order": 50 }]
   },
   "configDefaults": {}
 }

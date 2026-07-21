@@ -4,6 +4,7 @@
   "description": "Voice input and speech-to-text",
   "capabilities": {
     "services": ["VoiceInput"],
+
     "popupSections": [{ "type": "voice", "component": "popup/VoicePopup.qml" }],
     "settingsPages": [{ "id": "voice", "title": "Voice Input", "component": "settings/VoicePage.qml", "icon": "keyboard_voice", "order": 50 }],
     "binScripts": "bin/"

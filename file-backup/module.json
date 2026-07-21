@@ -3,9 +3,10 @@
   "name": "文件备份",
   "description": "SMB 文件共享备份",
   "capabilities": {
+    "services": [],
+    "barButtons": [],
     "popupSections": [{ "type": "file-backup", "component": "popup/BackupPopupSection.qml" }],
-    "settingsPages": [{ "id": "file-backup", "title": "备份", "component": "settings/BackupPage.qml", "icon": "backup", "order": 70 }],
-    "binScripts": "bin/"
+    "settingsPages": [{ "id": "file-backup", "title": "备份", "component": "settings/BackupPage.qml", "icon": "backup", "order": 70 }]
   },
   "configDefaults": {}
 }

@@ -3,13 +3,16 @@
   "name": "Display",
   "description": "Display and monitor management",
   "capabilities": {
-    "popupSections": [
-      {
-        "type": "display",
-        "component": "popup/DisplayPopup.qml"
-      }
+    "barButtons": [
+      { "component": "bar/DisplayButton.qml", "slot": "right", "order": 44 }
     ],
-    "binScripts": "bin/"
+    "popupSections": [
+      { "type": "display", "component": "popup/DisplayPopup.qml" }
+    ],
+    "settingsPages": [
+      { "id": "display-settings", "title": "Display Settings", "component": "settings/DisplayPage.qml", "icon": "desktop_windows", "order": 30 }
+    ],
+    "services": ["Brightness"]
   },
   "configDefaults": {}
 }

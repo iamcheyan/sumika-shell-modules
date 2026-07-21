@@ -3,9 +3,12 @@
   "name": "Screenshot & Region Select",
   "description": "Screenshot capture, editing and region selection with Google Lens integration",
   "capabilities": {
-    "services": [],
+    "barButtons": [
+      { "component": "bar/ScreenshotContextMenu.qml", "slot": "right", "order": 45 }
+    ],
     "popupSections": [],
-    "settingsPages": []
+    "settingsPages": [],
+    "services": []
   },
   "configDefaults": {}
 }

@@ -4,7 +4,11 @@
   "description": "Fcitx5 input method management",
   "capabilities": {
     "services": ["InputMethod"],
-    "popupSections": [{ "type": "inputMethod", "component": "popup/InputMethodPopup.qml" }]
+    "barButtons": [
+      { "component": "bar/InputMethodButton.qml", "slot": "right", "order": 41 }
+    ],
+    "popupSections": [{ "type": "inputMethod", "component": "popup/InputMethodPopup.qml" }],
+    "settingsPages": []
   },
   "configDefaults": {}
 }
