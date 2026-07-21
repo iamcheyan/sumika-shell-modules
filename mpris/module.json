@@ -3,7 +3,12 @@
   "name": "Mpris Media Controller",
   "description": "Mpris media player integration and track art resolution",
   "capabilities": {
-    "popupSections": [],
+    "popupSections": [
+      {
+        "type": "audio",
+        "component": "popup/MprisPopup.qml"
+      }
+    ],
     "settingsPages": [],
     "services": [
       "MprisController",
