@@ -1,5 +1,0 @@
-module qs.modules.lock
-Lock 1.0 Lock.qml
-LockContext 1.0 LockContext.qml
-LockScreen 1.0 LockScreen.qml
-LockSurface 1.0 LockSurface.qml

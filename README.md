@@ -1,45 +1,32 @@
-# Sumika Shell — Modules
+# Sumika Shell — External Modules
 
-Modular extensions for [Sumika Shell](https://github.com/iamcheyan/oh-my-desktop),
-a Quickshell-based Hyprland desktop environment.
+External/third-party modules for [Sumika Shell](https://github.com/iamcheyan/oh-my-desktop).
 
-Each directory under this repo is a self-contained module that provides one or
-more of: a bar button, a popup section, a settings page, a D-Bus service, and
-backend scripts.
+Default core modules live in the main repo at `OMD/modules/`. This repository contains
+optional or platform-specific extensions loaded via `SUMIKA_MODULES_HOME`.
 
 ## Modules
 
 | Module | ID | Capabilities |
 |--------|----|-------------|
-| Battery & Power | `battery-power` | Services, popup, settings |
 | Brightness & Gamma | `brightness-gamma` | Services |
 | Clipboard | `clipboard` | Bar button, CLI scripts |
-| Display | `display` | Bar button, popup, settings, scripts |
 | File Backup | `file-backup` | Popup, settings, CLI scripts |
-| Input Method | `input-method` | Service, popup, schemas |
 | Keyboard Remap | `keyboard-remap` | Service, popup, settings, CLI scripts |
-| MPRIS Media | `mpris` | Services |
 | OCR | `ocr` | Popup, settings, CLI scripts |
+| Popup Components | `popup-components` | Shared UI components |
 | Screenshot | `screenshot` | CLI scripts |
-| Session | `session` | Popup |
-| System Tray | `systray` | Service |
 | Voice Input | `voice` | Service, popup, settings, CLI scripts |
 | Windows VM | `windows-vm` | Popup, settings, CLI scripts |
 
-## Module Structure
+## Architecture
 
-```
-module-id/
-├── module.json          # Module manifest (id, name, capabilities)
-├── qmldir               # QML module declaration
-├── bar/                 # Bar button components
-├── bin/                 # CLI scripts (added to PATH)
-├── config/              # Config schemas
-├── popup/               # Bar popup sections
-├── scripts/             # Helper scripts
-├── services/            # QML singleton services
-└── settings/            # Settings page components
-```
+Modules are loaded via double-path resolution:
+1. `OMD/modules/` (default core modules, priority)
+2. `SUMIKA_MODULES_HOME` (this repo, external overrides — duplicate IDs skipped)
+
+Each directory is a self-contained module with `module.json`, `qmldir`, and
+optional QML components (popups, settings pages, bar widgets).
 
 ## License
 
