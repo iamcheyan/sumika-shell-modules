@@ -2,6 +2,19 @@
   "id": "ocr",
   "name": "OCR 识别",
   "description": "PaddleOCR 引擎、模型和测试",
+  "contributes": {
+    "widgets": [
+      {
+        "id": "ocr-bar-button",
+        "name": "OCR",
+        "slot": "right",
+        "component": "bar/OCRButton.qml",
+        "order": 45,
+        "alwaysShow": true,
+        "moduleId": "ocr"
+      }
+    ]
+  },
   "capabilities": {
     "services": [],
     "popupSections": [

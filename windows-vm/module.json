@@ -2,6 +2,19 @@
   "id": "windows-vm",
   "name": "Windows VM",
   "description": "Windows virtual machine management",
+  "contributes": {
+    "widgets": [
+      {
+        "id": "windows-vm-bar-button",
+        "name": "Windows VM",
+        "slot": "right",
+        "component": "bar/WindowsVmButton.qml",
+        "order": 55,
+        "alwaysShow": true,
+        "moduleId": "windows-vm"
+      }
+    ]
+  },
   "capabilities": {
     "services": [],
     "popupSections": [

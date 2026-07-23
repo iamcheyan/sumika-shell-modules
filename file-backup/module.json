@@ -2,6 +2,19 @@
   "id": "file-backup",
   "name": "文件备份",
   "description": "SMB 文件共享备份",
+  "contributes": {
+    "widgets": [
+      {
+        "id": "backup-bar-button",
+        "name": "File Backup",
+        "slot": "right",
+        "component": "bar/BackupButton.qml",
+        "order": 35,
+        "alwaysShow": true,
+        "moduleId": "file-backup"
+      }
+    ]
+  },
   "capabilities": {
     "services": [],
     "popupSections": [
