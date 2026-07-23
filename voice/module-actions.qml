@@ -20,8 +20,4 @@ Item {
             call: function(p) { Svcs.VoiceInput.cancel() }
         }, {description: "Cancel active voice input"})
     }
-
-    Component.onDestruction: {
-        ActionManager.unregisterOwner("voice")
-    }
 }

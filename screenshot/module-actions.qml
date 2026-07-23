@@ -38,8 +38,4 @@ Item {
             command: [omdRoot + "/bin/omd-screenshot", "ocr"]
         }, {description: "OCR text from a screen region"})
     }
-
-    Component.onDestruction: {
-        ActionManager.unregisterOwner("screenshot")
-    }
 }

@@ -16,8 +16,8 @@ VOICE_BIND_TUI="$OMD_ROOT/scripts/voice-bind-tui"
 VOICE_EDIT_BINDINGS="$OMD_ROOT/bin/omd-edit-voice-bindings"
 VOICE_DIAGNOSE="$OMD_ROOT/scripts/voice-diagnose"
 VOICE_TEST_TUI="$OMD_ROOT/scripts/voice-test-tui"
-VOICE_SETUP="$OMD_ROOT/share/bin/omarchy-voice-setup"
-VOICE_DOWNLOAD="$OMD_ROOT/share/bin/omarchy-voice-download"
+VOICE_SETUP="$OMD_ROOT/bin/omarchy-voice-setup"
+VOICE_DOWNLOAD="$OMD_ROOT/bin/omarchy-voice-download"
 
 # Runtime state directory. Holds state.json (ephemeral phase + progress) and
 # recent.json (last N transcription results). The TUI polls `status` to read.
@@ -577,7 +577,7 @@ test_tui() {
     echo "Recording completed. Transcribing..."
     if [[ -f "$test_wav" ]]; then
       local text
-      text="$("$OMD_ROOT/share/bin/omarchy-voice-transcribe" "$test_wav" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("text",""))' 2>/dev/null || true)"
+      text="$("$OMD_ROOT/bin/omarchy-voice-transcribe" "$test_wav" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("text",""))' 2>/dev/null || true)"
       if [[ -n "$text" ]]; then
         echo "Transcription result: \"$text\""
       else
@@ -645,18 +645,18 @@ PY
 # script manages the parecord PID at REC_PID_PATH, which recording_active()
 # reads to render the recording state.
 record_start() {
-  "$OMD_ROOT/share/bin/omarchy-voice-record" start >/dev/null 2>&1 &
+  "$OMD_ROOT/bin/omarchy-voice-record" start >/dev/null 2>&1 &
   kv result "record-started"
 }
 
 record_stop() {
-  "$OMD_ROOT/share/bin/omarchy-voice-record" stop >/dev/null 2>&1 || true
+  "$OMD_ROOT/bin/omarchy-voice-record" stop >/dev/null 2>&1 || true
   # Transcribe the captured wav and always push a recent entry (empty text
   # means no speech detected) so the TUI can leave the "transcribing" phase.
   local wav="/tmp/omd-voice-rec.wav"
   local text=""
   if [[ -f "$wav" ]]; then
-    text="$("$OMD_ROOT/share/bin/omarchy-voice-transcribe" "$wav" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("text",""))' 2>/dev/null || true)"
+    text="$("$OMD_ROOT/bin/omarchy-voice-transcribe" "$wav" 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("text",""))' 2>/dev/null || true)"
   fi
   push_recent "$text"
   kv text "$text"
@@ -665,7 +665,7 @@ record_stop() {
 
 # record-cancel stops the recorder without transcription (Esc/Q on the trial).
 record_cancel() {
-  "$OMD_ROOT/share/bin/omarchy-voice-record" stop >/dev/null 2>&1 || true
+  "$OMD_ROOT/bin/omarchy-voice-record" stop >/dev/null 2>&1 || true
   kv result "record-cancelled"
 }
 

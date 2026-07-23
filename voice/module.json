@@ -1,5 +1,6 @@
 {
   "id": "voice",
+  "actionsProvider": "module-actions.qml",
   "name": "Voice Input",
   "description": "Voice input and speech-to-text",
   "capabilities": {

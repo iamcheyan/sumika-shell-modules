@@ -21,7 +21,7 @@ case "${1:-status}" in
     fi
 
     # Check pending changes by comparing render with omd.conf
-    rendered="$("${OMD_ROOT}/share/bin/omarchy-keyboard-render" 2>/dev/null || true)"
+    rendered="$("${OMD_ROOT}/bin/omarchy-keyboard-render" 2>/dev/null || true)"
     installed="$(cat /etc/keyd/omd.conf 2>/dev/null || true)"
     if [[ "$rendered" == "$installed" ]]; then
       kv pendingChanges false
@@ -31,11 +31,11 @@ case "${1:-status}" in
     ;;
   setup)
     # Redirect stdin to dev null to prevent raw-mode terminal hangs
-    "${OMD_ROOT}/share/bin/omarchy-keyboard-setup" < /dev/null
+    "${OMD_ROOT}/bin/omarchy-keyboard-setup" < /dev/null
     ;;
   apply)
     # Redirect stdin to dev null to prevent raw-mode terminal hangs
-    "${OMD_ROOT}/share/bin/omarchy-keyboard-apply" < /dev/null
+    "${OMD_ROOT}/bin/omarchy-keyboard-apply" < /dev/null
     ;;
   key-test)
     "${OMD_ROOT}/scripts/key-test-launcher" < /dev/null

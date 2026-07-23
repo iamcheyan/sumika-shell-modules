@@ -42,8 +42,4 @@ Item {
             command: [clipDir + "/bin/omd-clipboard", "paste"]
         }, {description: "Paste the currently selected clipboard entry"})
     }
-
-    Component.onDestruction: {
-        ActionManager.unregisterOwner("clipboard")
-    }
 }
