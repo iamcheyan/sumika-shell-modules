@@ -11,7 +11,7 @@ WEB_PORT="${WINDOWS_VM_WEB_PORT:-8006}"
 WEB_URL="${WINDOWS_VM_WEB_URL:-http://$WEB_HOST:$WEB_PORT}"
 RDP_HOST="${WINDOWS_VM_RDP_HOST:-127.0.0.1}"
 DEFAULT_RDP_PORT="${WINDOWS_VM_RDP_PORT:-3389}"
-OMD_ROOT="${OMD_ROOT:-$HOME/.config/omd}"
+OMD_ROOT="${OMD_ROOT:-$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)}"
 RDP_LAUNCHER="${WINDOWS_VM_RDP_LAUNCHER:-$OMD_ROOT/scripts/windows-rdp}"
 
 kv() {
@@ -366,7 +366,7 @@ default_disk() {
 
 ensure_desktop_file() {
   mkdir -p "$HOME/.local/share/applications/icons"
-  local omd_icon="$HOME/.config/omd/share/applications/icons/windows.png"
+  local omd_icon="$OMD_ROOT/share/applications/icons/windows.png"
   if [[ -f "$omd_icon" ]]; then
     cp "$omd_icon" "$HOME/.local/share/applications/icons/windows.png"
   fi
@@ -375,7 +375,7 @@ ensure_desktop_file() {
 [Desktop Entry]
 Name=Windows
 Comment=Start Windows VM and connect with RDP
-Exec=$HOME/.config/omd/bin/omd-settings-windows-vm start-connect
+Exec=$OMD_ROOT/bin/omd-settings-windows-vm start-connect
 Icon=$HOME/.local/share/applications/icons/windows.png
 Terminal=false
 Type=Application
