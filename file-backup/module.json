@@ -1,7 +1,10 @@
 {
+  "schemaVersion": 2,
   "id": "file-backup",
-  "name": "文件备份",
-  "description": "SMB 文件共享备份",
+  "name": "文件备份与分发",
+  "version": "2.0.0",
+  "kind": "shared",
+  "description": "基于 rsync / Samba 的配置与数据备份机制",
   "contributes": {
     "widgets": [
       {
@@ -9,29 +12,25 @@
         "name": "File Backup",
         "slot": "right",
         "component": "bar/BackupButton.qml",
-        "order": 35,
-        "alwaysShow": true,
-        "moduleId": "file-backup"
+        "order": 46
       }
-    ]
-  },
-  "capabilities": {
+    ],
     "services": [],
     "popupSections": [
       {
-        "type": "file-backup",
+        "id": "backup-popup",
+        "type": "backup",
         "component": "popup/BackupPopupSection.qml"
       }
     ],
     "settingsPages": [
       {
-        "id": "file-backup",
-        "title": "备份",
+        "id": "backup",
+        "title": "文件备份",
         "component": "settings/BackupPage.qml",
-        "icon": "backup",
-        "order": 70
+        "icon": "cloud_upload",
+        "order": 60
       }
     ]
-  },
-  "configDefaults": {}
+  }
 }

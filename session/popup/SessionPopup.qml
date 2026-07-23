@@ -3,10 +3,12 @@ import qs.modules.common.widgets
 import qs.modules.common.functions
 import qs.modules.settings
 import qs.modules.settings.widgets
+import qs.modules.bar
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Wayland
 import Quickshell.Io
 import qs.modules.popup-components
 

@@ -1,3 +1,5 @@
+import qs
+import qs.modules.bar
 import qs.modules.common
 import qs.modules.common.widgets
 import qs.modules.common.functions
@@ -10,10 +12,7 @@ import qs.modules.popup-components
 PopupColumn {
     id: displayPanel
 
-    readonly property var targetScreen: popupWindow.screen
-        ?? root.popupScreen
-        ?? root.focusedScreen
-        ?? Quickshell.screens[0]
+    readonly property var targetScreen: Quickshell.screens[0]
     readonly property var brightnessMonitor: Brightness.getMonitorForScreen(targetScreen)
     readonly property real brightnessValue: brightnessMonitor?.brightness ?? 0
     readonly property bool canControlBrightness: {
@@ -88,7 +87,7 @@ PopupColumn {
         title: "Themes"
         subtitle: "Colors, fonts and desktop appearance"
         onClicked: {
-            root.close();
+            GlobalStates.barPopupType = "";
             Quickshell.execDetached([`${FileUtils.trimFileProtocol(Directories.config)}/omd/bin/omd-launch-settings-theme-tui`]);
         }
     }
@@ -96,6 +95,9 @@ PopupColumn {
     PopupFooterLink {
         Layout.fillWidth: true
         label: "Display settings…"
-        onClicked: root.openDialog("display")
+        onClicked: {
+            GlobalStates.barPopupType = "";
+            Quickshell.execDetached([`${FileUtils.trimFileProtocol(Directories.config)}/omd/bin/omd-launch-settings-display-tui`]);
+        }
     }
 }

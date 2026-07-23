@@ -1,1 +1,2 @@
 module qs.modules.ocr
+OCRButton 1.0 bar/OCRButton.qml

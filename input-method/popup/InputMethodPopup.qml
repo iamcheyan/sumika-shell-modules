@@ -1,3 +1,6 @@
+import qs
+import qs.modules.bar
+import qs.services as QsServices
 import qs.modules.common
 import qs.modules.common.widgets
 import qs.modules.common.functions
@@ -7,12 +10,10 @@ import Quickshell
 import qs.modules.popup-components
 
 PopupColumn {
+    readonly property var im: QsServices.InputMethod
+
     id: inputMethodPanel
 
-    InputMethod {
-        id: im
-        visible: false
-    }
 
     property var choices: [
         { schema: "sbzr", badge: "中", title: "Chinese", subtitle: "Natural input" },

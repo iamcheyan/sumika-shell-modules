@@ -1,7 +1,10 @@
 {
+  "schemaVersion": 2,
   "id": "windows-vm",
-  "name": "Windows VM",
-  "description": "Windows virtual machine management",
+  "name": "Windows 虚拟机",
+  "version": "2.0.0",
+  "kind": "shared",
+  "description": "基于 QEMU / WinApps / LookingGlass 的快捷管理与引导",
   "contributes": {
     "widgets": [
       {
@@ -9,16 +12,13 @@
         "name": "Windows VM",
         "slot": "right",
         "component": "bar/WindowsVmButton.qml",
-        "order": 55,
-        "alwaysShow": true,
-        "moduleId": "windows-vm"
+        "order": 47
       }
-    ]
-  },
-  "capabilities": {
+    ],
     "services": [],
     "popupSections": [
       {
+        "id": "windows-vm-popup",
         "type": "windows-vm",
         "component": "popup/WindowsVmPopup.qml"
       }
@@ -26,12 +26,11 @@
     "settingsPages": [
       {
         "id": "windows-vm",
-        "title": "Windows VM",
+        "title": "Windows 虚拟机",
         "component": "settings/WindowsVmPage.qml",
         "icon": "desktop_windows",
-        "order": 65
+        "order": 70
       }
     ]
-  },
-  "configDefaults": {}
+  }
 }

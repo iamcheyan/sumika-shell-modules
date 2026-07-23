@@ -11,7 +11,7 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import qs.modules.popup-components
 
-ShellCard {
+PopupColumn {
     id: batteryStack
     width: parent?.width ?? implicitWidth
 
@@ -330,8 +330,6 @@ ShellCard {
         implicitHeight: 50
         radius: SettingsTokens.radius
         color: SettingsTokens.button
-        border.width: 1
-        border.color: SettingsTokens.buttonBorder
         clip: true
 
         RowLayout {

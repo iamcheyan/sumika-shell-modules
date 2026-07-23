@@ -134,7 +134,7 @@ Item {
             clipboardDialog.keyboardIndex = Math.min(clipboardDialog.keyboardIndex, Math.max(0, clipboardDialog.filteredEntries.length - 1));
             // Reveal the preview for the now-loaded first entry on open.
             if (clipboardDialog.visible && !clipboardDialog.previewRequested && clipboardDialog.keyboardIndex === 0)
-                clipboardDialog.previewDelay.restart();
+                previewDelay.restart();
         }
     }
 

@@ -1,6 +1,9 @@
 {
+  "schemaVersion": 2,
   "id": "ocr",
   "name": "OCR 识别",
+  "version": "2.0.0",
+  "kind": "shared",
   "description": "PaddleOCR 引擎、模型和测试",
   "contributes": {
     "widgets": [
@@ -9,16 +12,13 @@
         "name": "OCR",
         "slot": "right",
         "component": "bar/OCRButton.qml",
-        "order": 45,
-        "alwaysShow": true,
-        "moduleId": "ocr"
+        "order": 45
       }
-    ]
-  },
-  "capabilities": {
+    ],
     "services": [],
     "popupSections": [
       {
+        "id": "ocr-popup",
         "type": "ocr",
         "component": "popup/OCRPopupSection.qml"
       }
@@ -32,6 +32,5 @@
         "order": 50
       }
     ]
-  },
-  "configDefaults": {}
+  }
 }

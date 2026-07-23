@@ -1,11 +1,19 @@
 {
+  "schemaVersion": 2,
   "id": "screenshot",
-  "name": "Screenshot & Region Select",
-  "description": "Screenshot capture, editing and region selection with Google Lens integration",
-  "capabilities": {
-    "popupSections": [],
-    "settingsPages": [],
-    "services": []
-  },
-  "configDefaults": {}
+  "name": "截图工具",
+  "version": "2.0.0",
+  "kind": "shared",
+  "description": "全屏、区域截图与屏幕录制菜单",
+  "contributes": {
+    "widgets": [
+      {
+        "id": "screenshot-bar-button",
+        "name": "Screenshot",
+        "slot": "right",
+        "component": "bar/ScreenshotButton.qml",
+        "order": 50
+      }
+    ]
+  }
 }

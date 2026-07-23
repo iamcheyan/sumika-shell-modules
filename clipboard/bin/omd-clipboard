@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-_omd_root=$(cd "$(dirname "$0")/.." && pwd)
+_omd_root="${OMD_ROOT:-$XDG_CONFIG_HOME/omd}"
 . "$_omd_root/lib/paths.sh"
 . "$_omd_root/scripts/omd-path.sh"
 unset _omd_root
@@ -20,7 +20,8 @@ unset _omd_root
 # OMD_CLIPBOARD_POSITION=bar  anchors the dialog to the bar instead of the cursor.
 # OMD_CLIPBOARD_BAR_HEIGHT=n  supplies the bar height for the anchored offset.
 
-app_dir="$OMD_ROOT/modules/clipboard"
+script_dir=$(cd "$(dirname "$0")/.." && pwd)
+app_dir="$script_dir/apps/omd-clipboard"
 
 # Detect a running omd-clipboard Quickshell instance. Match the -p path
 # (config dir) to avoid collisions with other omd-* processes.
