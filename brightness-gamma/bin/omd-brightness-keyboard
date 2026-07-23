@@ -1,1 +1,3 @@
-omd-legacy-omarchy
+#!/bin/sh
+omd_root="${OMD_ROOT:-$HOME/.config/omd}"
+exec "$omd_root/share/bin/omarchy-brightness-keyboard" "$@"
