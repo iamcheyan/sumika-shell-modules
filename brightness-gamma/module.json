@@ -1,14 +1,11 @@
 {
+  "schemaVersion": 2,
   "id": "brightness-gamma",
   "name": "Brightness & Gamma",
+  "version": "1.0.0",
+  "kind": "shared",
   "description": "Display brightness control and gamma correction via Hyprsunset",
-  "capabilities": {
-    "popupSections": [],
-    "settingsPages": [],
-    "services": [
-      "Brightness",
-      "Hyprsunset"
-    ]
-  },
-  "configDefaults": {}
+  "contributes": {
+    "services": ["brightness", "hyprsunset"]
+  }
 }

@@ -1,14 +1,18 @@
 {
+  "schemaVersion": 2,
   "id": "voice",
-  "actionsProvider": "module-actions.qml",
   "name": "Voice Input",
+  "version": "1.0.0",
+  "kind": "shared",
+  "actionsProvider": "module-actions.qml",
   "description": "Voice input and speech-to-text",
-  "capabilities": {
-    "services": ["VoiceInput"],
-
-    "popupSections": [{ "type": "voice", "component": "popup/VoicePopup.qml" }],
-    "settingsPages": [{ "id": "voice", "title": "Voice Input", "component": "settings/VoicePage.qml", "icon": "keyboard_voice", "order": 50 }],
-    "binScripts": "bin/"
-  },
-  "configDefaults": {}
+  "contributes": {
+    "services": ["voice-input"],
+    "popupSections": [
+      {"id": "voice-popup", "type": "voice", "name": "Voice Input", "component": "popup/VoicePopup.qml"}
+    ],
+    "settingsPages": [
+      {"id": "voice", "title": "Voice Input", "component": "settings/VoicePage.qml", "icon": "keyboard_voice", "order": 50}
+    ]
+  }
 }

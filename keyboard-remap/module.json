@@ -1,27 +1,18 @@
 {
+  "schemaVersion": 2,
   "id": "keyboard-remap",
   "name": "Keyboard Remapping",
+  "version": "1.0.0",
+  "kind": "shared",
+  "actionsProvider": "module-actions.qml",
   "description": "Keyboard device profiles and key mapping",
-  "capabilities": {
-    "services": [
-      "KeyboardRemap"
-    ],
+  "contributes": {
+    "services": ["keyboard-remap"],
     "popupSections": [
-      {
-        "type": "keyboard",
-        "component": "popup/KeyboardPopup.qml"
-      }
+      {"id": "keyboard-popup", "type": "keyboard", "name": "Keyboard", "component": "popup/KeyboardPopup.qml"}
     ],
     "settingsPages": [
-      {
-        "id": "keyremap",
-        "title": "Keyboard Remap",
-        "component": "settings/KeyboardRemapPage.qml",
-        "icon": "keyboard",
-        "order": 60
-      }
-    ],
-    "binScripts": "bin/"
-  },
-  "configDefaults": {}
+      {"id": "keyremap", "title": "Keyboard Remap", "component": "settings/KeyboardRemapPage.qml", "icon": "keyboard", "order": 60}
+    ]
+  }
 }

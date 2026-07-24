@@ -1,7 +1,8 @@
 {
+  "schemaVersion": 2,
   "id": "popup-components",
   "name": "Popup Components",
-  "description": "Shared popup UI components for Sumika Shell modules (ShellCard, PopupColumn, PopupHeader, etc.)",
-  "capabilities": {},
-  "configDefaults": {}
+  "version": "1.0.0",
+  "kind": "qml-singleton",
+  "description": "Shared popup UI components for Sumika Shell modules (ShellCard, PopupColumn, PopupHeader, etc.)"
 }
