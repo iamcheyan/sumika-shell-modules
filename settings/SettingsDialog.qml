@@ -7,6 +7,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import Quickshell
+import qs.core.runtime
 import Quickshell.Io
 import "wallpaper" as WallpaperSettings
 import qs.modules.settings

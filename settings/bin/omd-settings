@@ -65,6 +65,11 @@ launch_direct() {
         done
     fi
 
+    # Add core module bin dirs to PATH so spawned processes (omd-display-config, etc.) resolve
+    for _mod_dir in "$repo_root/quickshell/modules/"*/; do
+        [ -d "$_mod_dir/bin" ] && export PATH="$PATH:$_mod_dir/bin"
+    done
+
     export QML_IMPORT_PATH="$_stage_dir:$_stage_dir/external${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
     runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || [ -z "${WAYLAND_DISPLAY:-}" ]; then
