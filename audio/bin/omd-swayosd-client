@@ -14,8 +14,8 @@ if [[ -z "$_omd_root" ]] || [[ ! -d "$_omd_root/quickshell" ]]; then
   exit 1
 fi
 
-# shellcheck source=scripts/omd-path.sh (resolved from omd_root)
-. "$_omd_root/scripts/omd-path.sh"
+# shellcheck source=../../lib/paths.sh (paths.sh provides SUMIKA_SHELL_ROOT, OMD_ROOT, etc.)
+. "$_omd_root/lib/paths.sh"
 notify_volume_osd() {
   "${OMD_QS_BIN:-qs}" -p "$_omd_root/apps/omd-bar" ipc call osdVolume trigger >/dev/null 2>&1 || true
 }

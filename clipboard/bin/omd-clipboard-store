@@ -4,7 +4,6 @@ set -eu
 _omd_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 . "$_omd_root/lib/paths.sh"
 unset _omd_root
-. "$OMD_ROOT/scripts/omd-path.sh"
 
 # wl-paste --watch only fires for the default MIME type (text/plain).
 # Images use image/png etc, so we need a separate watcher for each type.

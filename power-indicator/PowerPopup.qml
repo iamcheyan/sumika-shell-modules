@@ -18,14 +18,10 @@ import Quickshell.Services.UPower
 Item {
     id: batteryStack
     default property alias content: cardColumn.data
-    property int padding: 14
-    property int gap: 0
-    property int gapTop: 0
-    property int gapBottom: 0
 
     Layout.fillWidth: true
     implicitWidth: parent?.width ?? 0
-    implicitHeight: visible ? (cardBg.implicitHeight + gapTop + gapBottom) : 0
+    implicitHeight: visible ? cardColumn.implicitHeight : 0
     height: implicitHeight
     visible: true
 
@@ -87,6 +83,7 @@ Item {
     function timeEstimateColor() {
         if (ServiceManager.power.battery.isLowAndNotCharging) return TuiStyle.danger;
         if (ServiceManager.power.battery.isCharging) return TuiStyle.warning;
+        return TuiStyle.fg;
     }
 
     function profileLabel() {
@@ -142,14 +139,14 @@ Item {
         radius: 0
         border.width: 0
         clip: true
-        implicitHeight: cardColumn.implicitHeight + padding * 2
+        implicitHeight: cardColumn.implicitHeight
         height: implicitHeight
 
         ColumnLayout {
             id: cardColumn
             anchors {
                 left: parent.left; right: parent.right; top: parent.top
-                margins: padding
+                margins: 0
             }
             spacing: 0
 
@@ -165,6 +162,8 @@ Item {
             // ── Battery meter bar ────────────────────────────────
             RowLayout {
                 Layout.fillWidth: true
+                Layout.leftMargin: 20
+                Layout.rightMargin: 20
                 Layout.preferredHeight: ServiceManager.power.battery.available ? 24 : 0
                 visible: ServiceManager.power.battery.available
 
@@ -185,14 +184,8 @@ Item {
 
             // ── Detail rows ──────────────────────────────────────
             TuiDetailRow {
-                visible: ServiceManager.power.battery.available
-                keyText: "STATE"
-                valueText: batteryStack.stateLabel()
-                valueColor: batteryStack.headerTone()
-                keyWidth: 96
-            }
-
-            TuiDetailRow {
+                Layout.leftMargin: 20
+                Layout.rightMargin: 20
                 visible: batteryStack.showTimeEstimate()
                 keyText: batteryStack.timeEstimateLabel()
                 valueText: batteryStack.timeEstimateValue()
@@ -201,6 +194,8 @@ Item {
             }
 
             TuiDetailRow {
+                Layout.leftMargin: 20
+                Layout.rightMargin: 20
                 visible: ServiceManager.power.battery.available && ServiceManager.power.battery.chargeState !== 4 && ServiceManager.power.battery.energyRate > 0.01
                 valueText: `${ServiceManager.power.battery.energyRate.toFixed(1)}W`
                 valueColor: ServiceManager.power.battery.isCharging ? TuiStyle.warning : TuiStyle.info
@@ -209,8 +204,12 @@ Item {
 
             // ── Power Profile ───────────────────────────────────────
             SectionLabel {
+                Layout.leftMargin: 20
+                Layout.rightMargin: 20
+                text: "POWER PROFILE"
                 visible: ServiceManager?.power?.powerProfiles?.available ?? false
-                topInset: ServiceManager?.power?.battery?.available ? 4 : 0
+                topInset: 6
+                bottomInset: 2
             }
 
             Item {
@@ -232,7 +231,7 @@ Item {
 
                         delegate: Item {
                             Layout.fillWidth: true
-                            implicitHeight: profileRow.implicitHeight + 20
+                            implicitHeight: 56
 
                             required property var modelData
                             readonly property bool isActive: ServiceManager.power.powerProfiles.currentProfile === modelData.id
@@ -297,67 +296,53 @@ Item {
                 }
             }
 
-            // ── Session actions ──────────────────────────────────
-            SectionLabel { text: "SESSION" }
-
-            TileTrack {
-                PanelTile {
-                    // Lock is a Core session Action, available even on minimum desktop
-                    icon: NerdIconMap.lock
-                    label: "LOCK"
-                    tone: TuiStyle.accent
+            // ── Action buttons: row 1 — session ─────────────────
+            IconActionRow {
+                PopupIconButtonDark {
+                    icon: "lock"
+                    label: "Lock"
                     visible: LockService.lockHandler !== null
                     onClicked: batteryStack.requestAction("lock", "Lock")
                 }
-                PanelTile {
-                    icon: NerdIconMap.darkMode
-                    label: "SLEEP"
-                    tone: TuiStyle.info
+                PopupIconButtonDark {
+                    icon: "dark_mode"
+                    label: "Sleep"
                     onClicked: batteryStack.requestAction("sleep", "Sleep")
                 }
-                PanelTile {
-                    icon: NerdIconMap.download
-                    label: "HIBERNATE"
-                    tone: TuiStyle.purple
-                    visible: batteryStack.hibernateAvailable
-                    onClicked: batteryStack.requestAction("hibernate", "Hibernate")
-                }
-                PanelTile {
-                    icon: NerdIconMap.logout
-                    label: "LOGOUT"
-                    tone: TuiStyle.warning
-                    showDivider: false
+                PopupIconButtonDark {
+                    icon: "logout"
+                    label: "Log Out"
                     onClicked: batteryStack.requestAction("logout", "Logout")
                 }
             }
 
-            // ── Power actions ────────────────────────────────────
-            SectionLabel { text: "POWER" }
-
-            TileTrack {
-                PanelTile {
-                    icon: NerdIconMap.restart
-                    label: "REBOOT"
-                    tone: TuiStyle.info
+            // ── Action buttons: row 2 — power ───────────────────
+            IconActionRow {
+                PopupIconButtonDark {
+                    icon: "restart_alt"
+                    label: "Reboot"
                     onClicked: batteryStack.requestAction("reboot", "Reboot")
                 }
-                PanelTile {
-                    icon: NerdIconMap.powerSettingsNew
-                    label: "SHUTDOWN"
-                    tone: TuiStyle.danger
+                PopupIconButtonDark {
+                    icon: "power_settings_new"
+                    label: "Shut Down"
                     onClicked: batteryStack.requestAction("poweroff", "Shutdown")
                 }
-                PanelTile {
-                    icon: NerdIconMap.refresh
-                    label: "RELOAD"
-                    tone: TuiStyle.accent
-                    showDivider: false
+                PopupIconButtonDark {
+                    icon: "refresh"
+                    label: "Reload"
                     onClicked: {
                         Quickshell.execDetached(["bash", `${FileUtils.trimFileProtocol(Directories.config)}/omd/scripts/reload-quickshell`]);
                         GlobalStates.barPopupType = "";
                     }
                 }
             }
+
+            // Bottom spacer — consistent with top padding
+            Item {
+                Layout.preferredHeight: 12
+            }
         }
     }
 }
+

@@ -89,14 +89,12 @@ PopupColumn {
         subtitle: "Colors, fonts and desktop appearance"
     }
     SettingsButton {
-        title: qsTr("Display Settings")
-        subtitle: qsTr("Configure display settings")
-        icon: "desktop_windows"
+        label: qsTr("Display Settings")
+        iconName: "desktop_windows"
         onClicked: {
             GlobalStates.barPopupType = "";
-            const mh = Quickshell.env("SUMIKA_MODULES_HOME")
-            if (mh) Quickshell.execDetached([`${mh}/settings/bin/omd-launch-settings-theme-tui`])
-            else console.warn("[DisplayPopup] SUMIKA_MODULES_HOME not set, cannot launch settings TUI")
+            const rootDir = FileUtils.trimFileProtocol(Quickshell.env("OMD_REPO_ROOT") || Directories.root)
+            Quickshell.execDetached([`${rootDir}/bin/omd-settings`, "open", "display"]);
         }
     }
 

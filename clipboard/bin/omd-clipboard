@@ -3,7 +3,6 @@ set -eu
 
 _omd_root="${OMD_ROOT:-$XDG_CONFIG_HOME/omd}"
 . "$_omd_root/lib/paths.sh"
-. "$_omd_root/scripts/omd-path.sh"
 unset _omd_root
 
 # On-demand Clipboard process.
