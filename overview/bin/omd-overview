@@ -18,7 +18,6 @@ if [ -z "$_omd_root" ] || [ ! -d "$_omd_root" ]; then
 fi
 
 . "$_omd_root/lib/paths.sh"
-. "$_omd_root/scripts/omd-path.sh"
 
 # Module directory
 app_dir="${SUMIKA_MODULES_HOME:-$HOME/development/sumika-modules}/overview"
