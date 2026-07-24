@@ -45,18 +45,27 @@ launch_direct() {
     export QS_COMPOSITOR=hyprland
     export OMD_APP_DIR="$app_dir"
     export OMD_SETTINGS_ON_DEMAND=1
-    export OMD_SETTINGS_PAGE="${1:-overview}"
 
-    # QML import paths: OMD core + sumika-modules (for settings QML framework and cross-module deps)
-    export QML_IMPORT_PATH="${QML_IMPORT_PATH:+$QML_IMPORT_PATH:}$repo_root:$repo_root/quickshell"
+    # QML import staging: same pattern as quickshell/scripts/quickshell.
+    # Two QML_IMPORT_PATH entries:
+    #   core/qs/ → repo quickshell/  (import qs.services, qs.modules.bar, etc.)
+    #   ext/qs/modules/<id>/ → module dirs  (import qs.modules.<id> for external)
+    _runtime_base="${SUMIKA_SHELL_RUNTIME_DIR:-${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/sumika-shell}"
+    _stage_dir="$_runtime_base/staging/omd-settings"
+    rm -rf "$_stage_dir"
+    mkdir -p "$_stage_dir"
+    mkdir -p "$_stage_dir/external/qs/modules"
+    ln -sfn "$repo_root/quickshell" "$_stage_dir/qs"
     if [ -d "${SUMIKA_MODULES_HOME:-}" ]; then
-        for module_json in "$SUMIKA_MODULES_HOME"/*/module.json; do
-            [ -f "$module_json" ] || continue
-            module_dir=$(dirname "$module_json")
-            export QML_IMPORT_PATH="$QML_IMPORT_PATH:$module_dir"
+        for _mod_json in "$SUMIKA_MODULES_HOME"/*/module.json; do
+            [ -f "$_mod_json" ] || continue
+            _mod_dir=$(dirname "$_mod_json")
+            _mod_id=$(basename "$_mod_dir")
+            ln -sfn "$_mod_dir" "$_stage_dir/external/qs/modules/$_mod_id"
         done
     fi
 
+    export QML_IMPORT_PATH="$_stage_dir:$_stage_dir/external${QML_IMPORT_PATH:+:$QML_IMPORT_PATH}"
     runtime_dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
     if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || [ -z "${WAYLAND_DISPLAY:-}" ]; then
         for candidate in "$runtime_dir"/hypr/*/hyprland.lock; do
