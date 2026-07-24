@@ -46,7 +46,7 @@ Item {
         colRippleToggled: Qt.rgba(1, 1, 1, 0.18)
         toggled: GlobalStates.barPopupType === iconButton.popupType
 
-        onPressed: {
+        onClicked: {
             if (Date.now() - GlobalStates.barPopupDismissedAt < 200) return;
             GlobalStates.barPopupType = GlobalStates.barPopupType === iconButton.popupType
                 ? ""
