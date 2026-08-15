@@ -88,6 +88,17 @@ PopupColumn {
         title: "Themes"
         subtitle: "Colors, fonts and desktop appearance"
     }
+
+    ToolLauncherRow {
+        Layout.fillWidth: true
+        icon: "wallpaper"
+        title: "Wallpaper"
+        subtitle: "Single image or folder rotation"
+        onClicked: {
+            GlobalStates.barPopupType = "";
+            Quickshell.execDetached([`${FileUtils.trimFileProtocol(Directories.root)}/quickshell/modules/settings/bin/omd-launch-settings-wallpaper-tui`]);
+        }
+    }
     SettingsButton {
         label: qsTr("Display Settings")
         iconName: "desktop_windows"
@@ -105,6 +116,15 @@ PopupColumn {
             GlobalStates.barPopupType = "";
             const rootDir = FileUtils.trimFileProtocol(Quickshell.env("OMD_REPO_ROOT") || Directories.root)
             Quickshell.execDetached([`${rootDir}/bin/omd-settings`, "open", "display"]);
+        }
+    }
+
+    PopupFooterLink {
+        Layout.fillWidth: true
+        label: "Wallpaper settings…"
+        onClicked: {
+            GlobalStates.barPopupType = "";
+            Quickshell.execDetached([`${FileUtils.trimFileProtocol(Directories.root)}/quickshell/modules/settings/bin/omd-launch-settings-wallpaper-tui`]);
         }
     }
 }
